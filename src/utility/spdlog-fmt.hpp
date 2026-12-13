@@ -22,14 +22,15 @@ struct fmt::formatter<dai::Path> : formatter<std::string> {
     // https://fmt.dev/latest/api.html#formatting-user-defined-types
     // https://fmt.dev/latest/syntax.html#format-specification-mini-language
     template <typename FormatContext>
-    auto format(const dai::Path& p, FormatContext& ctx) {
+    auto format(const dai::Path& p, FormatContext& ctx) const {
         std::string output;
         try {
             output = p.string();
         } catch(const std::exception&) {
             output = dai::utility::path_convert_err;
         }
-        return formatter<std::string>::format(output, ctx);
+        // format_to works whether or not the base formatter::format is const (fmt < 11 vs 11+).
+        return fmt::format_to(ctx.out(), "{}", output);
     }
 };
 

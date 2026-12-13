@@ -304,6 +304,14 @@ add_library(${TARGET_CORE_NAME}
 add_library("${PROJECT_NAME}::${TARGET_CORE_ALIAS}" ALIAS ${TARGET_CORE_NAME})
 # Specify that we are building core
 target_compile_definitions(${TARGET_CORE_NAME} PUBLIC DEPTHAI_TARGET_CORE)
+
+# Hunter's own dependency headers (spdlog, fmt, ...) must win over any other copy that an
+# imported target puts on the include path as -isystem (e.g. a Homebrew prefix). A plain -I
+# is searched before every -isystem directory; otherwise the code compiles against one fmt
+# and links against Hunter's, and fails with undefined fmt symbols.
+if(HUNTER_ENABLED)
+    target_include_directories(${TARGET_CORE_NAME} BEFORE PRIVATE "${HUNTER_INSTALL_PREFIX}/include")
+endif()
 # Specifies name of generated IMPORTED target (set to alias)
 set_target_properties(${TARGET_CORE_NAME} PROPERTIES EXPORT_NAME ${TARGET_CORE_ALIAS})
 # Add to list of targets to export and install

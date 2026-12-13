@@ -107,9 +107,9 @@ hunter_config(
 # ZLib - Luxonis fix for alias on imported target for old CMake versions
 hunter_config(
     ZLIB
-    VERSION "1.2.11-p2"
-    URL "https://github.com/luxonis/zlib/archive/refs/tags/v1.2.11-p2.tar.gz"
-    SHA1 "fb8b6486183b13a86040f793a939b128f6d27095"
+    VERSION "1.3.1-p0"
+    URL "https://github.com/cpp-pm/zlib/archive/refs/tags/v1.3.1-p0.tar.gz"
+    SHA1 "95a5c97dda575b1487d30760c07330e078ffc3c9"
 )
 
 # TMP, could be read from XLink
