@@ -6,6 +6,9 @@ vcpkg_from_github(
     SHA512 be82d5f8971265178b8ab1f784fecb498963d3d8b641a47c541416dcea34f49e4138b2b191c930a5e1d9ca5b2ebcd1c1872cc0a2bb6bced683e9d44240f6eed3
     HEAD_REF depthai
 )
+# -frelaxed-template-template-args is the default since clang 19, and current Apple clang
+# rejects the flag ("unknown argument"). Drop it; behaviour is unchanged.
+vcpkg_replace_string("${SOURCE_PATH}/CMakeLists.txt" " -frelaxed-template-template-args" "" IGNORE_UNCHANGED)
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS

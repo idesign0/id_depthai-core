@@ -93,6 +93,15 @@ endif()
 set(DEPTHAI_PROJECT_NAME "depthai") # Should be depthai_v3 for ROS jazzy or older
 
 project(${DEPTHAI_PROJECT_NAME} VERSION "3.13.0" LANGUAGES CXX C)
+
+# vcpkg's own dependency headers (protobuf, websocketpp, spdlog, fmt, ...) must win over any
+# other copy that an imported target puts on the include path as -isystem (e.g. a Homebrew
+# prefix): a plain -I is searched before every -isystem directory. Directory scope, so it
+# also covers protos/ and the bundled 3rdparty subprojects. Otherwise e.g. the generated
+# protobuf code is compiled against a different protobuf than the one vcpkg built.
+if(DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
+    include_directories(BEFORE "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+endif()
 set(DEPTHAI_PRE_RELEASE_TYPE "") # Valid options are "alpha", "beta", "rc", ""
 set(DEPTHAI_PRE_RELEASE_VERSION "0") # Valid options are "0", "1", "2", ...
 
@@ -655,6 +664,7 @@ add_library(${TARGET_CORE_NAME} ${TARGET_CORE_SOURCES})
 add_library("${PROJECT_NAME}::${TARGET_CORE_ALIAS}" ALIAS ${TARGET_CORE_NAME})
 # Specify that we are building core
 target_compile_definitions(${TARGET_CORE_NAME} PUBLIC DEPTHAI_TARGET_CORE)
+
 if(DEPTHAI_BUILD_BETA)
     target_compile_definitions(${TARGET_CORE_NAME} PUBLIC DEPTHAI_HAVE_BETA)
 endif()

@@ -15,6 +15,7 @@
 	"basalt-headers",
 	"magic-enum",
 	"tbb",
-	"sophus"
+	"sophus",
+	"nlohmann-json"
 ]
 }
